@@ -1,13 +1,6 @@
-node_modules
-npm-debug.log
-Dockerfile
-.dockerignore
-.git
-.gitignore
-.env
-.env.local
-.env.production
-.env.development
-.env.docker
-*.md
-/uploads
+node_modules;
+npm - debug.log;
+(Dockerfile.dockerignore.git.gitignore.env.env.local.env.production.env
+  .development.env.docker *
+  md) /
+  uploads;
