@@ -1,4 +1,5 @@
 import "dotenv/config";
+import { sequelize } from "./Models/sequelize.client.js";
 import express from "express";
 import cors from "cors";
 import { xss } from "express-xss-sanitizer";
@@ -7,6 +8,12 @@ import path from "path";
 
 const PORT = process.env.PORT || 3000;
 const app = express();
+try {
+  await sequelize.authenticate();
+  console.log("✅ Connected to PostgreSQL");
+} catch (err) {
+  console.error("❌ Database connection error:", err);
+}
 
 app.use(express.json());
 
@@ -22,5 +29,5 @@ app.use("/uploads", express.static("uploads"));
 app.use(apiRouter);
 
 app.listen(PORT, () => {
-	console.log(`GamerChallenges is "streaming" 🎮 on http://localhost:${PORT}`);
+  console.log(`GamerChallenges is "streaming" 🎮 on http://localhost:${PORT}`);
 });
